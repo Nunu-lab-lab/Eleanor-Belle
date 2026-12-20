@@ -1,12 +1,19 @@
 :root {
-  --lavender: #f8e5fa;
-  --lavender-deep: #e9c9f0;
-  --purple: #5b1fa8;
-  --purple-light: #9b5cf0;
-  --purple-dark: #3a1470;
-  --orange: #ff7a1a;
+  /* Palette, taken from the Eleanor Belle logo */
+  --lavender: #efe9fd;
+  --lavender-deep: #d8c8f5;
+  --purple-light: #cfbaf8;
+  --purple: #9a78e0;
+  --purple-dark: #4a2a5e; /* the logo's deep plum outline */
+  --plum-shadow: #2f1740;
+  --pink: #ffa3c2;
+  --pink-deep: #e66f9f;
+  --pink-shadow: #b84a78;
+  --yellow: #ffd978;
+  --peach: #ffa98a;
   --white: #ffffff;
 
+  /* Fonts (set in layout.tsx) */
   --font-body: var(--font-nunito), system-ui, sans-serif;
   --font-display-face: var(--font-display), "Arial Black", sans-serif;
 }
@@ -29,12 +36,14 @@ body {
   font-family: var(--font-body);
   color: var(--purple-dark);
   line-height: 1.6;
-  background-color: #fbf4ff;
+  background-color: var(--lavender);
   background-image:
-    radial-gradient(circle at 50% 35%, rgba(190, 140, 240, 0.35), transparent 55%),
-    linear-gradient(rgba(120, 90, 200, 0.16) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(120, 90, 200, 0.16) 1px, transparent 1px);
-  background-size: auto, 30px 30px, 30px 30px;
+    radial-gradient(circle at 18% 22%, rgba(255, 163, 194, 0.22), transparent 45%),
+    radial-gradient(circle at 50% 40%, rgba(154, 120, 224, 0.28), transparent 55%),
+    radial-gradient(circle at 85% 80%, rgba(255, 217, 120, 0.18), transparent 45%),
+    linear-gradient(rgba(74, 42, 94, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(74, 42, 94, 0.09) 1px, transparent 1px);
+  background-size: auto, auto, auto, 30px 30px, 30px 30px;
   background-attachment: fixed;
 }
 
@@ -44,12 +53,12 @@ img {
 }
 
 a {
-  color: var(--purple);
+  color: var(--purple-dark);
   text-decoration: none;
 }
 
 a:hover {
-  color: var(--orange);
+  color: var(--pink-deep);
 }
 
 /* Buttons */
@@ -60,11 +69,12 @@ a:hover {
   font-size: 1rem;
   font-weight: 800;
   color: var(--white);
-  background: linear-gradient(180deg, #ff9a4d, var(--orange));
+  background: linear-gradient(180deg, var(--pink), var(--pink-deep));
   border: none;
   border-radius: 999px;
   cursor: pointer;
-  box-shadow: 0 4px 0 #c75a0a, 0 10px 18px rgba(255, 122, 26, 0.35);
+  text-shadow: 0 1px 0 rgba(120, 30, 70, 0.35);
+  box-shadow: 0 4px 0 var(--pink-shadow), 0 10px 18px rgba(230, 111, 159, 0.35);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
@@ -74,7 +84,7 @@ a:hover {
 
 .btn:active {
   transform: translateY(2px);
-  box-shadow: 0 1px 0 #c75a0a;
+  box-shadow: 0 1px 0 var(--pink-shadow);
 }
 
 .btn:disabled {
@@ -90,15 +100,16 @@ a:hover {
   font-family: var(--font-body);
   font-size: 1rem;
   color: var(--purple-dark);
-  background-color: rgba(255, 255, 255, 0.9);
-  border: 2px solid var(--lavender-deep);
+  background-color: rgba(255, 255, 255, 0.92);
+  border: 2px solid var(--purple-dark);
   border-radius: 999px;
   outline: none;
-  transition: border-color 0.15s ease;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .input:focus {
-  border-color: var(--purple);
+  border-color: var(--pink-deep);
+  box-shadow: 0 0 0 4px rgba(255, 163, 194, 0.35);
 }
 
 /* Subscribe form */
@@ -175,11 +186,6 @@ a:hover {
     gap: 1.5rem;
     padding: 3rem 1.25rem;
   }
-
-  .cs-logo-small {
-    width: 68px;
-    height: 68px;
-  }
 }
 
 /* Smaller phones */
@@ -190,11 +196,16 @@ a:hover {
   }
 }
 
-.cs-logo-small {
-  width: 84px;
-  height: 84px;
-  border-radius: 50%;
-  box-shadow: 0 6px 20px rgba(91, 31, 168, 0.25);
+/* Brand name, top left */
+.cs-brand {
+  position: absolute;
+  top: 0.9rem;
+  left: 1.5rem;
+  z-index: 2;
+  font-family: var(--font-brand), cursive;
+  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  line-height: 1;
+  color: var(--purple-dark);
 }
 
 .cs-eyebrow {
@@ -202,7 +213,24 @@ a:hover {
   font-weight: 800;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--orange);
+  color: var(--pink-deep);
+}
+
+/* Headline wrapper: the glass ring sits behind it */
+.cs-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 900px;
+}
+
+.cs-ring {
+  position: absolute;
+  inset: -15% 0;
+  z-index: 0;
+  pointer-events: none;
 }
 
 /* "Coming" pill that sits on top of the big word */
@@ -214,10 +242,11 @@ a:hover {
   font-family: var(--font-display-face);
   font-size: clamp(1.4rem, 5vw, 2.2rem);
   color: var(--white);
-  background: linear-gradient(180deg, #ff9a4d, var(--orange));
+  background: linear-gradient(180deg, var(--pink), var(--pink-deep));
   border: 5px solid var(--white);
   border-radius: 999px;
-  box-shadow: 0 6px 16px rgba(255, 122, 26, 0.4);
+  text-shadow: 0 2px 0 rgba(120, 30, 70, 0.35);
+  box-shadow: 0 6px 16px rgba(230, 111, 159, 0.45);
   transform: rotate(-6deg);
   animation: cs-pop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s both,
     cs-bob 3.5s ease-in-out 1.2s infinite;
@@ -225,13 +254,16 @@ a:hover {
 
 /* The big glossy balloon word */
 .bubble-word {
+  position: relative;
+  z-index: 1;
   display: flex;
   justify-content: center;
   font-family: var(--font-display-face);
   font-size: clamp(4.5rem, 20vw, 11rem);
   line-height: 1.05;
   filter: drop-shadow(0 4px 0 var(--purple-dark))
-    drop-shadow(0 9px 0 #2a0e55) drop-shadow(0 18px 18px rgba(58, 20, 112, 0.35));
+    drop-shadow(0 9px 0 var(--plum-shadow))
+    drop-shadow(0 18px 18px rgba(74, 42, 94, 0.35));
 }
 
 .bubble-letter {
@@ -239,10 +271,10 @@ a:hover {
   padding: 0 0.02em;
   background: linear-gradient(
     180deg,
-    #d7b5ff 0%,
+    #eadfff 0%,
     var(--purple-light) 30%,
-    var(--purple) 70%,
-    var(--purple-dark) 100%
+    var(--purple) 72%,
+    #7656c4 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
@@ -269,29 +301,6 @@ a:hover {
   text-transform: uppercase;
 }
 
-/* Headline wrapper: the glass ring is laid on top of it */
-.cs-hero {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-  max-width: 900px;
-}
-
-.cs-ring {
-  position: absolute;
-  inset: -15% 0;
-  z-index: 0;
-  pointer-events: none;
-}
-
-/* Keeps the letters in front of the ring */
-.cs-hero .bubble-word {
-  position: relative;
-  z-index: 1;
-}
-
 .cs-instagram {
   margin-top: 1.5rem;
   font-weight: 800;
@@ -304,7 +313,7 @@ a:hover {
   z-index: 0;
   width: var(--size, 60px);
   aspect-ratio: 1;
-  background: linear-gradient(145deg, #ffffff, #e2cdf7 55%, #b996ea);
+  background: linear-gradient(145deg, #ffffff, var(--purple-light) 55%, var(--purple));
   clip-path: polygon(
     50% 0%,
     61% 35%,
@@ -322,65 +331,21 @@ a:hover {
 }
 
 .star-1 { --size: 70px; top: 8%; left: 8%; }
-.star-2 { --size: 46px; top: 22%; right: 10%; --dur: 7s; --delay: 0.8s; }
+.star-2 {
+  --size: 46px; top: 22%; right: 10%; --dur: 7s; --delay: 0.8s;
+  background: linear-gradient(145deg, #fff6d6, var(--yellow));
+}
 .star-3 { --size: 56px; bottom: 14%; left: 12%; --dur: 5.5s; --delay: 0.4s; }
-.star-4 { --size: 38px; bottom: 22%; right: 14%; --dur: 6.5s; --delay: 1.2s; }
-.star-5 { --size: 30px; top: 48%; left: 4%; --dur: 8s; --delay: 0.2s; }
-
-/* ---------- Animations ---------- */
-
-@keyframes cs-pop {
-  0% {
-    opacity: 0;
-    transform: translateY(60px) scale(0.2) rotate(-14deg);
-  }
-  60% {
-    opacity: 1;
-    transform: translateY(-14px) scale(1.12) rotate(4deg);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1) rotate(0);
-  }
+.star-4 {
+  --size: 38px; bottom: 22%; right: 14%; --dur: 6.5s; --delay: 1.2s;
+  background: linear-gradient(145deg, #ffe3ee, var(--pink));
+}
+.star-5 {
+  --size: 30px; top: 48%; left: 4%; --dur: 8s; --delay: 0.2s;
+  background: linear-gradient(145deg, #fff6d6, var(--yellow));
 }
 
-@keyframes cs-wobble {
-  0%, 100% { transform: translateY(0) rotate(0); }
-  25% { transform: translateY(-8px) rotate(-3deg); }
-  75% { transform: translateY(4px) rotate(3deg); }
-}
-
-@keyframes cs-bob {
-  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
-  50% { transform: translateY(-12px) rotate(var(--r, 0deg)); }
-}
-
-@keyframes cs-float {
-  0%, 100% { transform: translateY(0) rotate(0); }
-  50% { transform: translateY(-18px) rotate(12deg); }
-}
-
-/* Respect people who turn animations off on their device */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-  }
-}
-/* Brand name, top left */
-.cs-brand {
-  position: absolute;
-  top: 1.25rem;
-  left: 1.5rem;
-  z-index: 2;
-  font-family: var(--font-brand), cursive;
-  font-size: clamp(1.7rem, 4vw, 2.5rem);
-  line-height: 1;
-  color: #1a1420;
-}
-
-
+/* Text animation helper */
 .slide-up-char {
   display: inline-block;
   white-space: pre;
@@ -388,26 +353,7 @@ a:hover {
   animation: slideUp 0.5s forwards;
 }
 
-@keyframes slideUp {
-  from {
-    transform: translateY(100%);
-    opacity: 0;
-  }
-
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .slide-up-char {
-    animation: none;
-    opacity: 1;
-    transform: none;
-  }
-}
-
+/* Sign-up message pop-up */
 .subscribe-feedback-overlay {
   position: fixed;
   inset: 0;
@@ -466,6 +412,50 @@ a:hover {
   cursor: pointer;
 }
 
+/* ---------- Animations ---------- */
+
+@keyframes cs-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(60px) scale(0.2) rotate(-14deg);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-14px) scale(1.12) rotate(4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0);
+  }
+}
+
+@keyframes cs-wobble {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  25% { transform: translateY(-8px) rotate(-3deg); }
+  75% { transform: translateY(4px) rotate(3deg); }
+}
+
+@keyframes cs-bob {
+  0%, 100% { transform: translateY(0) rotate(-6deg); }
+  50% { transform: translateY(-12px) rotate(-6deg); }
+}
+
+@keyframes cs-float {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-18px) rotate(12deg); }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
 @keyframes overlay-fade {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -482,3 +472,16 @@ a:hover {
   }
 }
 
+/* Respect people who turn animations off on their device */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+  }
+
+  .slide-up-char {
+    opacity: 1;
+    transform: none;
+  }
+}
