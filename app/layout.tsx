@@ -23,11 +23,11 @@ const brandScript = Imperial_Script({
 });
 
 export const metadata: Metadata = {
-  title: "Liora Belle | A creative house for curious minds",
+  title: "Eleanor Belle | A creative house for curious minds",
   description:
     "Craft kits that teach kids real careers. Fashion Designer, coming soon.",
   openGraph: {
-    title: "Liora Belle",
+    title: "Eleanor Belle",
     description:
       "Craft kits that teach kids real careers. Fashion Designer, coming soon.",
     type: "website",
